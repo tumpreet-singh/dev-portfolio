@@ -1,0 +1,90 @@
+---
+/** Diagram — a crisp, responsive SVG pipeline generated from labeled stages.
+ *  Used inside case-study MDX (§6.1). Scrolls horizontally on small screens. */
+interface Props {
+  stages: string[];
+  caption?: string;
+  label?: string;
+}
+const { stages, caption, label = 'ARCHITECTURE' } = Astro.props;
+const bw = 158;
+const bh = 56;
+const gap = 42;
+const W = stages.length * bw + (stages.length - 1) * gap;
+const H = bh + 2;
+---
+
+<figure class="diagram">
+  <figcaption class="label">{label}</figcaption>
+  <div class="diagram__scroll">
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={`Architecture pipeline: ${stages.join(' → ')}`}
+      preserveAspectRatio="xMinYMid meet"
+    >
+      {
+        stages.map((s, i) => {
+          const x = i * (bw + gap);
+          return (
+            <>
+              <rect x={x + 1} y={1} width={bw - 2} height={bh - 2} class="diagram__box" />
+              <text x={x + bw / 2} y={bh / 2 + 1} class="diagram__text" text-anchor="middle" dominant-baseline="central">
+                {s}
+              </text>
+              {i < stages.length - 1 && (
+                <g class="diagram__arrow">
+                  <line x1={x + bw} y1={bh / 2} x2={x + bw + gap} y2={bh / 2} />
+                  <polygon
+                    points={`${x + bw + gap},${bh / 2} ${x + bw + gap - 8},${bh / 2 - 4} ${x + bw + gap - 8},${bh / 2 + 4}`}
+                  />
+                </g>
+              )}
+            </>
+          );
+        })
+      }
+    </svg>
+  </div>
+  {caption && <p class="diagram__cap coord">{caption}</p>}
+</figure>
+
+<style>
+  .diagram {
+    margin: var(--sp-6) 0;
+  }
+  .diagram__scroll {
+    overflow-x: auto;
+    border: var(--border) solid var(--line);
+    background: color-mix(in oklab, var(--bg-elev) 55%, transparent);
+    padding: var(--sp-4);
+  }
+  .diagram svg {
+    width: 100%;
+    min-width: 460px;
+    height: auto;
+  }
+  .diagram__box {
+    fill: var(--bg-inset);
+    stroke: var(--line-hi);
+  }
+  .diagram__text {
+    fill: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .diagram__arrow line {
+    stroke: var(--accent);
+    stroke-width: 1.25;
+  }
+  .diagram__arrow polygon {
+    fill: var(--accent);
+  }
+  .diagram__cap {
+    margin-top: var(--sp-3);
+  }
+  .diagram .label {
+    display: block;
+    margin-bottom: var(--sp-3);
+  }
+</style>

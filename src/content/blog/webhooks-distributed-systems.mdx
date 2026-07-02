@@ -1,0 +1,29 @@
+---
+title: 'Webhooks are a distributed-systems problem'
+description: 'Idempotency, replay and ordering — treat delivery as at-least-once and design accordingly.'
+date: 2026-01-22
+tags: ['distributed-systems', 'backend']
+draft: false
+---
+
+Every webhook integration is a distributed-systems problem wearing a trench coat.
+Deliveries are at-least-once, arrive out of order, and retry on timeouts you
+already processed. Design for that from line one and "webhooks are unreliable"
+stops being an outage category.
+
+## Idempotency: first writer wins
+
+Dedup on the provider's event id before you do any work:
+
+```ts
+const fresh = await redis.set(`evt:${tenant}:${id}`, '1', { NX: true, EX: 86_400 });
+if (!fresh) return ack(); // duplicate delivery — acknowledge, do nothing
+```
+
+## Ordering and replay
+
+Sequence per _entity_, not globally — a stale update to one record shouldn't be
+reordered against another. And keep the raw events: a durable log lets you
+**replay** a window deterministically to heal state after a bug, instead of
+reconstructing it by hand. Idempotency makes replay safe; ordering makes it
+correct.
