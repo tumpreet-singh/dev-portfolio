@@ -1,0 +1,202 @@
+---
+import Base from '../layouts/Base.astro';
+import Terminal from '../components/Terminal.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Panel from '../components/Panel.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE, LINKS } from '../config/site';
+import { featuredSystems, allSystems } from '../data/systems';
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${SITE.origin}/#website`, name: SITE.domain, url: `${SITE.origin}/` },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.origin}/#person`,
+      name: SITE.name,
+      url: `${SITE.origin}/`,
+      jobTitle: 'Backend-focused full-stack engineer',
+      email: `mailto:${LINKS.email}`,
+      sameAs: [LINKS.github, LINKS.linkedin, LINKS.x],
+      knowsAbout: ['Real-time backend systems', 'Machine learning', 'TensorFlow', 'Distributed systems', 'Voice AI'],
+    },
+  ],
+};
+---
+
+<Base title="Home" description={SITE.thesis}>
+  <JsonLd slot="head" schema={jsonld} />
+  <!-- HERO: type-statement + live terminal (§4) -->
+  <section class="hero container">
+    <div class="hero__head">
+      <span class="label">SYS.01 — CONSOLE</span>
+      <span class="coord">{SITE.coords.lat} · {SITE.coords.lon} · STATUS NOMINAL</span>
+    </div>
+    <div class="hero__top">
+      <h1 class="hero__stmt">
+        I build the real-time <span class="accent">backend</span> systems<br />
+        and the <span class="accent">ML</span> that make AI products actually work.
+      </h1>
+      <Panel label="OPERATOR" coord="ID.01" accent class="hero__id">
+        <img
+          class="hero__photo"
+          src={SITE.headshot}
+          width="400"
+          height="480"
+          alt={`Portrait of ${SITE.name}`}
+        />
+        <p class="hero__name">{SITE.name}</p>
+        <a class="hero__about" href="/about">→ read more / about</a>
+      </Panel>
+    </div>
+    <div class="hero__term">
+      <Terminal />
+    </div>
+    <p class="hero__sub muted">
+      {SITE.role} — this console is real. Type <kbd>help</kbd> and hit <kbd>↵</kbd>.
+    </p>
+  </section>
+
+  <!-- FEATURED SYSTEMS (§6) -->
+  <section class="container section" aria-labelledby="systems-h">
+    <div class="sec__head">
+      <h2 id="systems-h">Systems</h2>
+      <span class="coord">{featuredSystems.length} FEATURED / {allSystems.length} TOTAL</span>
+    </div>
+    <div class="sys-grid">
+      {featuredSystems.map((s) => <ProjectCard system={s} />)}
+    </div>
+    <p class="sec__more">
+      <a href="/work">ALL SYSTEMS →</a>
+    </p>
+  </section>
+
+  <!-- IDENTITY LINE (§6) -->
+  <section class="container section identity">
+    <span class="label">OPERATOR</span>
+    <p class="identity__line">
+      Backend-focused full-stack engineer who also ships <span class="accent">AI/ML</span> (Python,
+      TensorFlow). I build the systems and the tooling around them.
+    </p>
+    <div class="identity__links">
+      <a href="/about">/about</a>
+      <a href="/work">/work</a>
+      <a href="/uses">/uses</a>
+      <a href="/contact">/contact</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(var(--sp-6), 7vw, var(--sp-8)) var(--sp-7);
+  }
+  .hero__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    border-bottom: var(--border) solid var(--line);
+    padding-bottom: var(--sp-3);
+  }
+  .hero__top {
+    display: grid;
+    gap: var(--grid-gutter);
+    align-items: start;
+    margin-top: var(--sp-6);
+  }
+  @media (min-width: 900px) {
+    .hero__top {
+      grid-template-columns: 1fr clamp(15rem, 22vw, 18rem);
+    }
+  }
+  .hero__stmt {
+    font-size: var(--display-3);
+    max-width: 22ch;
+  }
+  .hero__id {
+    max-width: 22rem;
+  }
+  .hero__photo {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    border: var(--border) solid var(--line);
+  }
+  .hero__name {
+    margin-top: var(--sp-3);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide);
+  }
+  .hero__about {
+    display: inline-block;
+    margin-top: var(--sp-2);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .hero__about:hover {
+    text-decoration: underline;
+  }
+  .hero__term {
+    margin-top: var(--sp-6);
+    max-width: 60rem;
+  }
+  .hero__sub {
+    margin-top: var(--sp-4);
+    font-size: var(--text-sm);
+  }
+  .hero__sub kbd {
+    color: var(--accent);
+  }
+
+  .sec__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    border-bottom: var(--border) solid var(--line);
+    padding-bottom: var(--sp-3);
+    margin-bottom: var(--sp-6);
+  }
+  .sys-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--grid-gutter);
+  }
+  .sec__more {
+    margin-top: var(--sp-6);
+  }
+  .sec__more a {
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-caps);
+    color: var(--accent);
+  }
+
+  .identity {
+    border-top: var(--border) solid var(--line);
+  }
+  .identity__line {
+    font-size: var(--text-lg);
+    max-width: 60ch;
+    margin-top: var(--sp-3);
+    line-height: var(--leading-snug);
+  }
+  .identity__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+    margin-top: var(--sp-5);
+  }
+  .identity__links a {
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-wide);
+  }
+  .identity__links a:hover {
+    color: var(--accent);
+  }
+</style>
