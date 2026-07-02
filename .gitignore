@@ -1,0 +1,28 @@
+# build output
+dist/
+.output/
+
+# generated types
+.astro/
+
+# deps
+node_modules/
+
+# env
+.env
+.env.production
+.env.*.local
+
+# platform
+.DS_Store
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# deploy adapters
+.vercel/
+.netlify/
+.wrangler/
+
+# stray screenshots from dev scripts (scripts/*.mjs write to explicit paths)
+/*.png

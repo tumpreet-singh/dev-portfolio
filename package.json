@@ -1,0 +1,37 @@
+{
+  "name": "dev-portfolio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "dev.tumpreet.com — a brutalist systems console, adrift in deep space",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^7.0.1",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^7.0.5",
+    "motion": "^12.42.2",
+    "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@fontsource-variable/archivo": "^5.2.8",
+    "@fontsource/jetbrains-mono": "^5.2.8",
+    "@resvg/resvg-js": "^2.6.2",
+    "lighthouse": "^13.4.0",
+    "playwright": "^1.61.1",
+    "satori": "^0.26.0",
+    "typescript": "^6.0.3"
+  }
+}
