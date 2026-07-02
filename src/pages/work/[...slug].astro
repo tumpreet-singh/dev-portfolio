@@ -1,0 +1,196 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Panel from '../../components/Panel.astro';
+import { allSystems, CATEGORY_LABELS, type System } from '../../data/systems';
+import '../../styles/prose.css';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects');
+  return allSystems.map((system, i) => ({
+    params: { slug: system.slug },
+    props: {
+      system,
+      entry: entries.find((e) => (e.data.system ?? e.id) === system.slug),
+      prev: allSystems[i - 1] ?? null,
+      next: allSystems[i + 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  system: System;
+  entry: Awaited<ReturnType<typeof getCollection<'projects'>>>[number] | undefined;
+  prev: System | null;
+  next: System | null;
+}
+const { system, entry, prev, next } = Astro.props;
+const { Content } = entry ? await render(entry) : { Content: null };
+
+const links = [
+  { label: 'repo', href: system.repo },
+  { label: 'demo', href: system.demo },
+];
+---
+
+<Base title={system.name} description={system.summary} ogType="article">
+  <article class="cs container section">
+    <a class="cs__back" href="/work">← ALL SYSTEMS</a>
+
+    <header class="cs__head">
+      <div class="cs__top">
+        <span class="label">{system.codename} · {CATEGORY_LABELS[system.category]}</span>
+        <span class="coord">STATUS {system.status.toUpperCase()}</span>
+      </div>
+      <h1 class="cs__title">{system.name}</h1>
+      <p class="cs__tagline">{system.tagline}</p>
+    </header>
+
+    <Panel label="SPEC" coord={system.codename} class="cs__spec">
+      <dl class="cs__dl">
+        <div class="cs__field">
+          <dt class="label">Stack</dt>
+          <dd>
+            <ul class="cs__stack" role="list">
+              {system.stack.map((t) => <li>{t}</li>)}
+            </ul>
+          </dd>
+        </div>
+        {
+          system.metric && (
+            <div class="cs__field">
+              <dt class="label">Metric</dt>
+              <dd class="accent">{system.metric}</dd>
+            </div>
+          )
+        }
+        <div class="cs__field">
+          <dt class="label">Links</dt>
+          <dd class="cs__links">
+            {
+              links.map((l) =>
+                l.href ? (
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">
+                    {l.label} →
+                  </a>
+                ) : (
+                  <span class="faint">{l.label} — soon</span>
+                )
+              )
+            }
+          </dd>
+        </div>
+      </dl>
+    </Panel>
+
+    <div class="prose cs__body">
+      {Content ? <Content /> : <p>Case study coming soon.</p>}
+    </div>
+
+    <nav class="cs__pager" aria-label="More systems">
+      {prev ? <a href={`/work/${prev.slug}`}>← {prev.name}</a> : <span></span>}
+      {next ? <a class="cs__next" href={`/work/${next.slug}`}>{next.name} →</a> : <span></span>}
+    </nav>
+  </article>
+
+  <script>
+    import '../../scripts/code-copy.ts';
+  </script>
+</Base>
+
+<style>
+  .cs__back {
+    display: inline-block;
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-caps);
+    color: var(--fg-muted);
+  }
+  .cs__back:hover {
+    color: var(--accent);
+  }
+  .cs__head {
+    margin-top: var(--sp-5);
+    border-bottom: var(--border) solid var(--line);
+    padding-bottom: var(--sp-5);
+  }
+  .cs__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+  }
+  .cs__title {
+    font-size: var(--display-3);
+    margin-top: var(--sp-3);
+  }
+  .cs__tagline {
+    margin-top: var(--sp-3);
+    color: var(--fg-muted);
+    font-size: var(--text-lg);
+  }
+
+  .cs__spec {
+    margin-top: var(--sp-6);
+  }
+  .cs__dl {
+    display: grid;
+    gap: var(--sp-5);
+  }
+  .cs__field {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--sp-4);
+    align-items: start;
+  }
+  .cs__dl dt {
+    padding-top: 0.15em;
+  }
+  .cs__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+  .cs__stack li {
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    color: var(--fg-faint);
+    border: var(--border) solid var(--line);
+    padding: 0.15rem 0.5rem;
+  }
+  .cs__links {
+    display: flex;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+  }
+  .cs__links a {
+    color: var(--accent);
+  }
+
+  .cs__body {
+    margin-top: var(--sp-7);
+  }
+
+  .cs__pager {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    margin-top: var(--sp-8);
+    padding-top: var(--sp-5);
+    border-top: var(--border) solid var(--line);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-wide);
+  }
+  .cs__pager a {
+    color: var(--fg-muted);
+  }
+  .cs__pager a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 560px) {
+    .cs__field {
+      grid-template-columns: 1fr;
+      gap: var(--sp-2);
+    }
+  }
+</style>

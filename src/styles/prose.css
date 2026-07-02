@@ -1,0 +1,122 @@
+/* ===========================================================================
+   .prose — long-form MDX content (case studies + blog posts).
+   Readable measure, brutalist headings, code blocks themed to the console.
+   =========================================================================== */
+
+.prose {
+  max-width: 72ch;
+  font-size: var(--text-md);
+  line-height: 1.7;
+}
+.prose > * + * {
+  margin-top: var(--sp-4);
+}
+
+.prose h2 {
+  margin-top: var(--sp-8);
+  font-size: var(--text-2xl);
+}
+.prose h3 {
+  margin-top: var(--sp-6);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--fg);
+}
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: var(--sp-3);
+}
+
+.prose p,
+.prose li {
+  color: var(--fg);
+}
+.prose strong {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent) 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+.prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+.prose li {
+  margin-top: var(--sp-2);
+}
+.prose li::marker {
+  color: var(--accent);
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: var(--sp-4);
+  color: var(--fg-muted);
+}
+
+.prose hr {
+  margin-block: var(--sp-6);
+}
+
+/* inline code */
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--bg-inset);
+  border: var(--border) solid var(--line);
+  padding: 0.1em 0.4em;
+  overflow-wrap: anywhere;
+}
+
+/* code blocks (shiki .astro-code) themed to the console */
+.prose pre {
+  position: relative;
+  margin-block: var(--sp-5);
+  padding: var(--sp-4);
+  border: var(--border) solid var(--line-hi);
+  overflow-x: auto;
+  background: var(--bg-inset) !important;
+}
+.prose pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+/* copy button injected by code-copy.ts */
+.prose .copy-btn {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  background: var(--bg-elev);
+  border: var(--border) solid var(--line-hi);
+  padding: 0.2rem 0.5rem;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+.prose pre:hover .copy-btn,
+.prose .copy-btn:focus-visible {
+  opacity: 1;
+}
+.prose .copy-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}

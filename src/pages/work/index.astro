@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { allSystems } from '../../data/systems';
+
+const filters = [
+  { id: 'all', label: 'All', token: '' },
+  { id: 'backend', label: 'Backend', token: 'backend' },
+  { id: 'ai-ml', label: 'AI / ML', token: 'ai-ml' },
+  { id: 'infra', label: 'Infra', token: 'infra' },
+  { id: 'fullstack', label: 'Full-stack', token: 'fullstack' },
+  { id: 'oss', label: 'OSS', token: 'oss' },
+];
+---
+
+<Base
+  title="Work"
+  description="Systems: real-time backend + ML that ships to production, plus the tooling around it."
+>
+  <section class="container section work">
+    <div class="sec__head">
+      <h1>Systems</h1>
+      <span class="coord">{allSystems.length} MODULES</span>
+    </div>
+    <p class="work__intro muted">
+      Real-time backend systems and the ML that ships them — plus the tooling around both. Filter by
+      discipline.
+    </p>
+
+    <fieldset class="work__filter">
+      <legend class="sr-only">Filter systems by discipline</legend>
+      {
+        filters.map((f, i) => (
+          <>
+            <input type="radio" name="cat" id={`f-${f.id}`} data-token={f.token} checked={i === 0} />
+            <label for={`f-${f.id}`}>{f.label}</label>
+          </>
+        ))
+      }
+    </fieldset>
+
+    <ul class="work__grid" role="list">
+      {
+        allSystems.map((s) => (
+          <li class="work__item" data-cat={[s.category, ...s.tags].join(' ')}>
+            <ProjectCard system={s} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .sec__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    border-bottom: var(--border) solid var(--line);
+    padding-bottom: var(--sp-3);
+  }
+  .work__intro {
+    margin-top: var(--sp-4);
+    max-width: 60ch;
+  }
+
+  .work__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    border: 0;
+    padding: 0;
+    margin-block: var(--sp-6);
+  }
+  .work__filter input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .work__filter label {
+    cursor: pointer;
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    border: var(--border) solid var(--line);
+    padding: var(--sp-2) var(--sp-3);
+    transition:
+      color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease);
+  }
+  .work__filter label:hover {
+    border-color: var(--line-hi);
+    color: var(--fg);
+  }
+  .work__filter input:checked + label {
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .work__filter input:focus-visible + label {
+    outline: var(--focus-ring) solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .work__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--grid-gutter);
+  }
+
+  /* zero-JS filter via :has() — hide items that don't match the checked token */
+  .work:has(#f-backend:checked) .work__item:not([data-cat~='backend']),
+  .work:has(#f-ai-ml:checked) .work__item:not([data-cat~='ai-ml']),
+  .work:has(#f-infra:checked) .work__item:not([data-cat~='infra']),
+  .work:has(#f-fullstack:checked) .work__item:not([data-cat~='fullstack']),
+  .work:has(#f-oss:checked) .work__item:not([data-cat~='oss']) {
+    display: none;
+  }
+</style>
