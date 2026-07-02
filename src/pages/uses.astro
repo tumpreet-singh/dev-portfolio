@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+
+const uses: { group: string; code: string; items: string[] }[] = [
+  { group: 'Editor & Shell', code: 'ENV.01', items: ['Neovim + tmux', 'VS Code (pairing)', 'zsh + starship', 'Ghostty'] },
+  { group: 'Languages', code: 'ENV.02', items: ['TypeScript', 'Python', 'Go', 'SQL'] },
+  { group: 'Backend & Data', code: 'ENV.03', items: ['Node.js', 'FastAPI', 'PostgreSQL', 'Redis', 'TimescaleDB', 'Docker'] },
+  { group: 'AI / ML', code: 'ENV.04', items: ['TensorFlow / Keras', 'PyTorch', 'ONNX Runtime', 'Hugging Face', 'pytest'] },
+  { group: 'Frontend', code: 'ENV.05', items: ['Astro', 'Vanilla TS', 'Web Components', 'hand-written CSS'] },
+  { group: 'Infra & Ops', code: 'ENV.06', items: ['Cloudflare', 'AWS', 'GitHub Actions', 'Grafana'] },
+  { group: 'Hardware', code: 'ENV.07', items: ['MacBook Pro (Apple silicon)', 'external 4K', 'mechanical keyboard'] },
+];
+---
+
+<Base title="Uses" description="The stack, tools, editor and hardware I build with.">
+  <section class="container section uses">
+    <div class="sec__head">
+      <h1>Uses</h1>
+      <span class="coord">{uses.length} MODULES</span>
+    </div>
+    <p class="uses__intro muted">
+      The environment I build in. Opinionated, boring where it counts, tuned for latency and focus.
+    </p>
+
+    <div class="uses__grid">
+      {
+        uses.map((u) => (
+          <Panel label={u.group.toUpperCase()} coord={u.code} class="uses__panel">
+            <ul class="uses__list" role="list">
+              {u.items.map((it) => (
+                <li>
+                  <span class="uses__dot" aria-hidden="true" />
+                  {it}
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sec__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    border-bottom: var(--border) solid var(--line);
+    padding-bottom: var(--sp-3);
+  }
+  .uses__intro {
+    margin-top: var(--sp-4);
+    max-width: 60ch;
+  }
+  .uses__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--grid-gutter);
+    margin-top: var(--sp-6);
+  }
+  .uses__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+  .uses__list li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+    font-size: var(--text-sm);
+  }
+  .uses__dot {
+    flex: none;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    translate: 0 -0.15em;
+  }
+</style>

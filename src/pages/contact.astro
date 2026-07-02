@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+import { SITE, LINKS } from '../config/site';
+
+const channels = [
+  { label: 'email', value: LINKS.email, href: `mailto:${LINKS.email}` },
+  { label: 'github', value: LINKS.github.replace('https://', ''), href: LINKS.github },
+  { label: 'linkedin', value: LINKS.linkedin.replace('https://', ''), href: LINKS.linkedin },
+  { label: 'x', value: LINKS.x.replace('https://', ''), href: LINKS.x },
+];
+---
+
+<Base title="Contact" description={`Open a channel with ${SITE.name}.`}>
+  <section class="container section contact">
+    <div class="sec__head">
+      <span class="label">COMMS / CONTACT</span>
+      <span class="coord">CHANNEL OPEN</span>
+    </div>
+
+    <h1 class="contact__stmt">Open a<br /><span class="accent">channel</span>.</h1>
+    <p class="contact__lead muted">
+      Building something real-time, ML-heavy, or just gnarly? I read everything. Fastest path is
+      email.
+    </p>
+
+    <Panel label="CONTACT.VCF" coord="COMMS.01" accent class="contact__card">
+      <dl class="contact__list">
+        {
+          channels.map((c) => (
+            <div class="contact__row">
+              <dt class="coord">{c.label}</dt>
+              <dd>
+                <a href={c.href} target={c.label === 'email' ? undefined : '_blank'} rel="noopener noreferrer">
+                  {c.value}
+                </a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="contact__actions">
+        <button type="button" class="contact__copy" data-copy-email={LINKS.email}>COPY EMAIL</button>
+        <span class="coord contact__hint">or type <code>contact</code> in the console</span>
+      </div>
+    </Panel>
+  </section>
+
+  <script is:inline define:vars={{ email: LINKS.email }}>
+    document.querySelector('[data-copy-email]')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText(email);
+        btn.textContent = 'COPIED ✓';
+      } catch {
+        btn.textContent = email;
+      }
+      setTimeout(() => (btn.textContent = 'COPY EMAIL'), 1600);
+    });
+  </script>
+</Base>
+
+<style>
+  .sec__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    border-bottom: var(--border) solid var(--line);
+    padding-bottom: var(--sp-3);
+  }
+  .contact__stmt {
+    font-size: var(--display-2);
+    margin-top: var(--sp-6);
+  }
+  .contact__lead {
+    margin-top: var(--sp-4);
+    max-width: 52ch;
+    font-size: var(--text-md);
+  }
+  .contact__card {
+    margin-top: var(--sp-6);
+    max-width: 44rem;
+  }
+  .contact__list {
+    display: grid;
+    gap: var(--sp-3);
+  }
+  .contact__row {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: var(--sp-4);
+    align-items: baseline;
+    padding-block: var(--sp-2);
+    border-bottom: var(--border) dashed var(--line);
+  }
+  .contact__row a {
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4);
+    margin-top: var(--sp-5);
+  }
+  .contact__copy {
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-caps);
+    color: var(--accent-ink);
+    background: var(--accent);
+    padding: var(--sp-2) var(--sp-4);
+  }
+  .contact__copy:hover {
+    background: var(--accent-dim);
+  }
+  .contact__hint code {
+    color: var(--accent);
+  }
+</style>

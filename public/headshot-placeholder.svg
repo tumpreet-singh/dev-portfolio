@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" role="img" aria-label="Headshot placeholder">
+  <rect width="400" height="480" fill="#0D0F14" />
+  <g stroke="#2A2E38" stroke-width="1.5" fill="none">
+    <circle cx="200" cy="185" r="66" />
+    <path d="M96 420 C96 330 150 292 200 292 C250 292 304 330 304 420" />
+  </g>
+  <!-- corner ticks -->
+  <g stroke="#5EF6A8" stroke-width="2" fill="none">
+    <path d="M16 40 V16 H40" />
+    <path d="M360 16 H384 V40" />
+    <path d="M384 440 V464 H360" />
+    <path d="M40 464 H16 V440" />
+  </g>
+  <text x="200" y="452" text-anchor="middle" fill="#565B66" font-family="monospace" font-size="13" letter-spacing="3">PHOTO PENDING</text>
+</svg>

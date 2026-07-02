@@ -1,0 +1,185 @@
+---
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE, LINKS, FEATURES } from '../config/site';
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: `${SITE.origin}/about`,
+  jobTitle: 'Backend-focused full-stack engineer',
+  email: `mailto:${LINKS.email}`,
+  sameAs: [LINKS.github, LINKS.linkedin, LINKS.x],
+  knowsAbout: ['Real-time backend systems', 'Machine learning', 'TensorFlow', 'Distributed systems', 'Voice AI'],
+};
+
+const principles = [
+  ['Latency is a feature', 'If it feels slow it is broken. I budget it, measure it, and defend it.'],
+  ['Boring where it counts', 'Postgres, Redis, queues. Novelty belongs in the product, not the plumbing.'],
+  ['Idempotent by default', 'Assume at-least-once, out-of-order, and retried. Design so replays are safe.'],
+  ['Tooling is leverage', 'Eval harnesses, replay CLIs, dashboards — I build the thing that builds the thing.'],
+  ['Ship, then prove it', 'Metrics over adjectives. A number on a dashboard beats a claim in a deck.'],
+];
+---
+
+<Base title="About" description={`About ${SITE.name} — ${SITE.role}.`}>
+  <JsonLd slot="head" schema={personLd} />
+  <section class="container section about">
+    <div class="sec__head">
+      <span class="label">OPERATOR / ABOUT</span>
+      <span class="coord">{SITE.coords.lat} · {SITE.coords.lon}</span>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__intro">
+        <h1 class="about__name">Tumpreet Singh</h1>
+        <p class="about__role muted">{SITE.role}</p>
+        <div class="about__bio">
+          <p>
+            I'm a backend-focused full-stack engineer who also does AI/ML. The through-line across
+            everything I build: <span class="accent">the real-time systems and the ML that make AI
+            products actually work in production</span> — plus the tooling around them.
+          </p>
+          <p>
+            Most of my work lives where latency, concurrency and reliability collide: streaming
+            voice-AI pipelines, model serving with batching, multi-tenant middleware, and the
+            observability and evaluation harnesses that keep all of it honest.
+          </p>
+          <p class="muted">
+            Background: an MCA foundation plus agency-hardened delivery — shipping real things for
+            real deadlines, then going deeper into systems and ML. I care about the parts users never
+            see and always feel.
+          </p>
+        </div>
+      </div>
+
+      {
+        FEATURES.headshot && (
+          <Panel label="OPERATOR" coord="ID.01" class="about__photo">
+            <img
+              src={SITE.headshot}
+              width="400"
+              height="480"
+              alt={`Portrait of ${SITE.name}`}
+              loading="lazy"
+            />
+          </Panel>
+        )
+      }
+    </div>
+
+    <div class="about__how">
+      <h2>How I work</h2>
+      <dl class="about__principles">
+        {
+          principles.map(([t, d], i) => (
+            <div class="pr">
+              <dt>
+                <span class="coord">{String(i + 1).padStart(2, '0')}</span> {t}
+              </dt>
+              <dd class="muted">{d}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="about__cta">
+      <a href="/work">→ SYSTEMS</a>
+      <a href="/uses">→ USES</a>
+      <a href={`mailto:${LINKS.email}`}>→ EMAIL</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sec__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    border-bottom: var(--border) solid var(--line);
+    padding-bottom: var(--sp-3);
+  }
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--grid-gutter);
+    margin-top: var(--sp-6);
+  }
+  @media (min-width: 800px) {
+    .about__grid {
+      grid-template-columns: 1.7fr 1fr;
+      align-items: start;
+    }
+  }
+  .about__name {
+    font-size: var(--display-3);
+  }
+  .about__role {
+    margin-top: var(--sp-2);
+    letter-spacing: var(--tracking-wide);
+  }
+  .about__bio {
+    margin-top: var(--sp-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    max-width: 60ch;
+    font-size: var(--text-md);
+    line-height: 1.7;
+  }
+  .about__photo :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .about__how {
+    margin-top: var(--sp-8);
+    border-top: var(--border) solid var(--line);
+    padding-top: var(--sp-6);
+  }
+  .about__principles {
+    margin-top: var(--sp-5);
+    display: grid;
+    gap: 0;
+  }
+  .pr {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-1);
+    padding-block: var(--sp-4);
+    border-bottom: var(--border) solid var(--line);
+  }
+  @media (min-width: 720px) {
+    .pr {
+      grid-template-columns: 20rem 1fr;
+      gap: var(--sp-5);
+      align-items: baseline;
+    }
+  }
+  .pr dt {
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide);
+  }
+  .pr dt .coord {
+    margin-right: var(--sp-2);
+  }
+
+  .about__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+    margin-top: var(--sp-7);
+  }
+  .about__cta a {
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-wide);
+  }
+  .about__cta a:hover {
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Panel from '../components/Panel.astro';
+---
+
+<Base title="404 — Signal Lost" description="Off course — the requested route could not be located." image="/og/home.png" noindex>
+  <section class="container section nf">
+    <p class="label warn">ERR 404 / SIGNAL LOST</p>
+    <h1 class="nf__code">404</h1>
+    <p class="nf__msg">
+      Off course. The route you hailed isn't on any of the ship's maps.
+    </p>
+
+    <Panel label="CONSOLE" coord="RECOVERY" accent class="nf__console">
+      <pre class="nf__log"><span class="dim">$ locate <span class="fg">{Astro.url.pathname}</span></span>
+<span class="warn">! route not found — position: off course</span>
+<span class="dim">$ suggest --recovery</span>
+<span class="fg">  → returning to a known heading…</span></pre>
+      <a class="nf__home" href="/">cd / <span aria-hidden="true">→</span></a>
+    </Panel>
+
+    <nav class="nf__links">
+      <a href="/work">/work</a>
+      <a href="/blog">/blog</a>
+      <a href="/about">/about</a>
+      <a href="/contact">/contact</a>
+    </nav>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    max-width: 44rem;
+  }
+  .nf__code {
+    font-size: var(--display-1);
+    line-height: 1;
+    margin-top: var(--sp-3);
+  }
+  .nf__msg {
+    margin-top: var(--sp-4);
+    color: var(--fg-muted);
+    font-size: var(--text-lg);
+    max-width: 40ch;
+  }
+  .nf__console {
+    margin-top: var(--sp-6);
+  }
+  .nf__log {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--fg-muted);
+  }
+  .nf__log .fg {
+    color: var(--fg);
+  }
+  .nf__log .warn {
+    color: var(--warn);
+  }
+  .nf__log .dim {
+    color: var(--fg-faint);
+  }
+  .nf__home {
+    display: inline-block;
+    margin-top: var(--sp-5);
+    color: var(--accent-ink);
+    background: var(--accent);
+    padding: var(--sp-2) var(--sp-4);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-wide);
+  }
+  .nf__home:hover {
+    background: var(--accent-dim);
+  }
+  .nf__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+    margin-top: var(--sp-7);
+  }
+  .nf__links a {
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-wide);
+  }
+  .nf__links a:hover {
+    color: var(--accent);
+  }
+</style>
