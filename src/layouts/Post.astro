@@ -1,0 +1,131 @@
+---
+/** Post — blog log layout: meta header, prose body, prev/next. */
+import Base from './Base.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE } from '../config/site';
+import { ogSlug } from '../lib/og-slug';
+import '../styles/prose.css';
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  tags: string[];
+  readingTime: string;
+  prev?: { slug: string; title: string } | null;
+  next?: { slug: string; title: string } | null;
+}
+const { title, description, date, tags, readingTime, prev, next } = Astro.props;
+const dateStr = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+  .format(date)
+  .toUpperCase();
+
+const canonical = new URL(Astro.url.pathname, SITE.origin).href.replace(/\/$/, '');
+const postLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  mainEntityOfPage: canonical,
+  image: `${SITE.origin}/og/${ogSlug(Astro.url.pathname)}.png`,
+  keywords: tags.join(', '),
+  author: { '@type': 'Person', name: SITE.name, url: `${SITE.origin}/about` },
+};
+---
+
+<Base title={title} description={description} ogType="article">
+  <JsonLd slot="head" schema={postLd} />
+  <article class="post container section">
+    <a class="post__back" href="/blog">← ALL LOGS</a>
+
+    <header class="post__head">
+      <div class="post__meta">
+        <time datetime={date.toISOString()} class="coord">{dateStr}</time>
+        <span class="coord">/ {readingTime}</span>
+      </div>
+      <h1 class="post__title">{title}</h1>
+      {
+        tags.length > 0 && (
+          <ul class="post__tags" role="list">
+            {tags.map((t) => (
+              <li>#{t}</li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    <div class="prose post__body">
+      <slot />
+    </div>
+
+    <nav class="post__pager" aria-label="More logs">
+      {prev ? <a href={`/blog/${prev.slug}`}>← {prev.title}</a> : <span></span>}
+      {next ? <a class="post__next" href={`/blog/${next.slug}`}>{next.title} →</a> : <span></span>}
+    </nav>
+  </article>
+
+  <script>
+    import '../scripts/code-copy.ts';
+  </script>
+</Base>
+
+<style>
+  .post__back {
+    display: inline-block;
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-caps);
+    color: var(--fg-muted);
+  }
+  .post__back:hover {
+    color: var(--accent);
+  }
+  .post__head {
+    margin-top: var(--sp-5);
+    padding-bottom: var(--sp-5);
+    border-bottom: var(--border) solid var(--line);
+  }
+  .post__meta {
+    display: flex;
+    gap: var(--sp-3);
+  }
+  .post__title {
+    margin-top: var(--sp-3);
+    font-size: var(--display-3);
+    max-width: 24ch;
+  }
+  .post__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
+  }
+  .post__tags li {
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    color: var(--fg-faint);
+  }
+  .post__body {
+    margin-top: var(--sp-6);
+  }
+  .post__pager {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    margin-top: var(--sp-8);
+    padding-top: var(--sp-5);
+    border-top: var(--border) solid var(--line);
+    font-size: var(--text-sm);
+  }
+  .post__pager a {
+    color: var(--fg-muted);
+    max-width: 45%;
+  }
+  .post__pager a:hover {
+    color: var(--accent);
+  }
+  .post__next {
+    text-align: right;
+  }
+</style>

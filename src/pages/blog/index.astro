@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPublishedPosts, readingTime } from '../../lib/content';
+
+const posts = await getPublishedPosts();
+const fmt = (d: Date) =>
+  new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(d).toUpperCase();
+---
+
+<Base
+  title="Logs"
+  description="Technical logs on real-time backend systems, ML in production, and the tooling around them."
+>
+  <section class="container section logs">
+    <div class="sec__head">
+      <h1>Logs</h1>
+      <span class="coord">{posts.length} ENTRIES · <a class="logs__rss" href="/rss.xml">RSS</a></span>
+    </div>
+
+    <ul class="logs__list" role="list">
+      {
+        posts.map((p) => (
+          <li class="logrow">
+            <div class="logrow__meta">
+              <time class="coord" datetime={p.data.date.toISOString()}>
+                {fmt(p.data.date)}
+              </time>
+              <span class="coord">/ {readingTime(p.body)}</span>
+            </div>
+            <h2 class="logrow__title">
+              <a href={`/blog/${p.id}`}>{p.data.title}</a>
+            </h2>
+            <p class="logrow__desc">{p.data.description}</p>
+            <ul class="logrow__tags" role="list">
+              {p.data.tags.map((t) => (
+                <li>#{t}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .sec__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    border-bottom: var(--border) solid var(--line);
+    padding-bottom: var(--sp-3);
+  }
+  .logs__rss {
+    color: var(--accent);
+  }
+
+  .logs__list {
+    margin-top: var(--sp-2);
+  }
+  .logrow {
+    position: relative;
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: var(--sp-2) var(--sp-6);
+    padding-block: var(--sp-5);
+    border-bottom: var(--border) solid var(--line);
+    transition: border-color var(--dur) var(--ease);
+  }
+  .logrow:hover {
+    border-color: var(--line-hi);
+  }
+  .logrow__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding-top: 0.3em;
+  }
+  .logrow__title {
+    font-size: var(--text-2xl);
+    color: var(--fg);
+    text-transform: none;
+    letter-spacing: var(--tracking-tight);
+  }
+  .logrow__title a {
+    color: inherit;
+  }
+  .logrow__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .logrow:has(a:focus-visible) {
+    outline: var(--focus-ring) solid var(--accent);
+    outline-offset: 4px;
+  }
+  .logrow:hover .logrow__title {
+    color: var(--accent);
+  }
+  .logrow__desc {
+    grid-column: 2;
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+    max-width: 62ch;
+  }
+  .logrow__tags {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-1);
+  }
+  .logrow__tags li {
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    color: var(--fg-faint);
+  }
+
+  @media (max-width: 640px) {
+    .logrow {
+      grid-template-columns: 1fr;
+      gap: var(--sp-2);
+    }
+    .logrow__desc,
+    .logrow__tags {
+      grid-column: 1;
+    }
+  }
+</style>
