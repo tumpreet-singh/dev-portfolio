@@ -1,0 +1,53 @@
+---
+/**
+ * Mounts <console-terminal>. Injects the build-time TerminalData as JSON and
+ * renders a static, styled fallback that shows before hydration and for no-JS
+ * visitors (progressive enhancement — the hero looks complete without JS).
+ */
+import '../styles/terminal.css';
+import { getTerminalData } from '../lib/terminal-data';
+import { getPostSummaries } from '../lib/content';
+
+const data = getTerminalData(await getPostSummaries());
+const id = data.identity;
+const prompt = `${id.user}@${id.host}:~$`;
+
+// Same auto-aligned box as the client `banner` command.
+function box(lines: string[]): string[] {
+  const w = Math.max(...lines.map((l) => [...l].length));
+  const bar = (c: string) => c + '─'.repeat(w + 2) + (c === '┌' ? '┐' : '┘');
+  return [bar('┌'), ...lines.map((l) => '│ ' + l + ' '.repeat(w - [...l].length) + ' │'), bar('└')];
+}
+const banner = box([`${id.user}@${id.host}`, 'a deep-space developer console', 'systems · realtime · ml']);
+
+// Guard the JSON payload against an accidental </script> in future data.
+const payload = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<console-terminal>
+  <div class="term term--static" aria-hidden="false">
+    <div class="term__chrome">
+      <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="term__title">{id.user}@{id.host} — /home/{id.handle}</span>
+      <span class="term__hint" aria-hidden="true">type 'help' ↵</span>
+    </div>
+    <div class="term__well">
+      <div class="term__output">
+        <div class="term__row dim">console v{data.status.version} — deep-space link established</div>
+        <div class="term__row dim">auth: {id.name} · {id.role}</div>
+        {banner.map((l) => <div class="term__row acc">{l}</div>)}
+        <div class="term__row" style="margin-top:0.6em">{id.thesis}</div>
+        <div class="term__row dim">type 'help' to list commands — enable JavaScript for the live console.</div>
+      </div>
+      <div class="term__line">
+        <span class="term__prompt">{prompt}</span>
+        <span class="term__cursor"></span>
+      </div>
+    </div>
+  </div>
+</console-terminal>
+
+<script type="application/json" id="terminal-data" set:html={payload}></script>
+<script>
+  import '../scripts/terminal-loader.ts';
+</script>
