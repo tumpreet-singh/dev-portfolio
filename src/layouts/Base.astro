@@ -1,0 +1,96 @@
+---
+/**
+ * Base — the document shell. Head/meta/OG, font preloads, synchronous theme
+ * init (no FOUC), global tokens/CSS, Nav + StatusBar, and the one deferred UI
+ * script. Full SEO/JSON-LD/OG-image wiring lands in Phase 11.
+ */
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import StatusBar from '../components/StatusBar.astro';
+import { SITE } from '../config/site';
+import { ogSlug } from '../lib/og-slug';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = SITE.thesis,
+  image,
+  ogType = 'website',
+  noindex = false,
+  bodyClass,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE.origin).href.replace(/\/$/, '') || SITE.origin;
+const ogImage = new URL(image ?? `/og/${ogSlug(Astro.url.pathname)}.png`, SITE.origin).href;
+const fullTitle = title.includes(SITE.domain) ? title : `${title} — ${SITE.domain}`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="deep-space">
+  <head>
+    <script is:inline>
+      // Apply the persisted theme before first paint (avoids a flash).
+      try {
+        var t = localStorage.getItem('console-theme');
+        if (t === 'amber' || t === 'mono' || t === 'deep-space') {
+          document.documentElement.dataset.theme = t;
+        }
+      } catch (e) {}
+    </script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta name="theme-color" content="#06070A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Open Graph / Twitter (expanded in Phase 11) -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.domain} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Preload the two above-the-fold faces; 500/700 swap in. -->
+    <link rel="preload" href="/fonts/archivo-expanded-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+
+    <slot name="head" />
+  </head>
+
+  <body class:list={[bodyClass]}>
+    <star-field aria-hidden="true"></star-field>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <StatusBar />
+
+    <script>
+      import '../scripts/ui.ts';
+    </script>
+    <script>
+      import '../scripts/starfield.ts';
+    </script>
+  </body>
+</html>

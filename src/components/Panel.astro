@@ -1,0 +1,94 @@
+---
+/**
+ * Panel — the instrument-panel wrapper (§5.4). Thin-ruled container with
+ * corner ticks and an optional header strip (label left, coordinate right).
+ * Used everywhere structure needs to read as an instrument, not decoration.
+ */
+interface Props {
+  label?: string;
+  coord?: string;
+  accent?: boolean;
+  as?: keyof HTMLElementTagNameMap;
+  class?: string;
+}
+const { label, coord, accent = false, as = 'section', class: cls = '' } = Astro.props;
+const Element = as;
+const hasHead = Boolean(label || coord);
+---
+
+<Element class:list={['panel', { 'panel--accent': accent }, cls]}>
+  <span class="panel__tick panel__tick--tl" aria-hidden="true"></span>
+  <span class="panel__tick panel__tick--tr" aria-hidden="true"></span>
+  <span class="panel__tick panel__tick--bl" aria-hidden="true"></span>
+  <span class="panel__tick panel__tick--br" aria-hidden="true"></span>
+  {
+    hasHead && (
+      <header class="panel__head">
+        {label && <span class="label">{label}</span>}
+        {coord && <span class="coord">{coord}</span>}
+      </header>
+    )
+  }
+  <div class="panel__body">
+    <slot />
+  </div>
+</Element>
+
+<style>
+  .panel {
+    position: relative;
+    border: var(--border) solid var(--line);
+    background: color-mix(in oklab, var(--bg-elev) 86%, transparent);
+  }
+  .panel--accent {
+    border-color: var(--line-hi);
+  }
+
+  /* corner ticks — the ownable instrument signature */
+  .panel__tick {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: var(--border) solid var(--fg-faint);
+    pointer-events: none;
+  }
+  .panel--accent .panel__tick {
+    border-color: var(--accent);
+  }
+  .panel__tick--tl {
+    top: -1px;
+    left: -1px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .panel__tick--tr {
+    top: -1px;
+    right: -1px;
+    border-left: 0;
+    border-bottom: 0;
+  }
+  .panel__tick--bl {
+    bottom: -1px;
+    left: -1px;
+    border-right: 0;
+    border-top: 0;
+  }
+  .panel__tick--br {
+    bottom: -1px;
+    right: -1px;
+    border-left: 0;
+    border-top: 0;
+  }
+
+  .panel__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: var(--border) solid var(--line);
+  }
+  .panel__body {
+    padding: var(--sp-5) var(--sp-4);
+  }
+</style>

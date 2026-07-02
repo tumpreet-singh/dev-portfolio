@@ -1,0 +1,105 @@
+---
+/**
+ * StatusBar — the footer "instrument" bar (§5.4): build hash, local time,
+ * coordinates, system status. The clock ticks client-side via ui.ts.
+ */
+import { SITE } from '../config/site';
+import { BUILD } from '../lib/build';
+
+const buildDate = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+})
+  .format(BUILD.date)
+  .toUpperCase();
+
+const tzShort =
+  new Intl.DateTimeFormat('en-US', { timeZone: SITE.timezone, timeZoneName: 'short' })
+    .formatToParts(BUILD.date)
+    .find((p) => p.type === 'timeZoneName')?.value ?? 'UTC';
+---
+
+<footer class="status">
+  <div class="container status__bar">
+    <div class="status__group">
+      <span class="status__dot" aria-hidden="true"></span>
+      <span class="label">BUILD</span>
+      <span class="coord">{BUILD.id}</span>
+      <span class="status__sep" aria-hidden="true">/</span>
+      <span class="coord">{buildDate}</span>
+    </div>
+
+    <div class="status__group">
+      <span class="label">LOCAL</span>
+      <time class="coord tabular" data-clock data-tz={SITE.timezone}>--:--:--</time>
+      <span class="coord">{tzShort}</span>
+    </div>
+
+    <div class="status__group status__group--end">
+      <span class="coord">{SITE.coords.lat}</span>
+      <span class="status__sep" aria-hidden="true">·</span>
+      <span class="coord">{SITE.coords.lon}</span>
+      <span class="status__sep" aria-hidden="true">/</span>
+      <span class="status__nominal">NOMINAL</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .status {
+    border-top: var(--border) solid var(--line);
+    background: color-mix(in oklab, var(--bg) 85%, transparent);
+  }
+  .status__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3) var(--sp-5);
+    padding-block: var(--sp-3);
+    min-height: 2.75rem;
+  }
+  .status__group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+  .status__group--end {
+    margin-left: auto;
+  }
+  .status__sep {
+    color: var(--fg-faint);
+  }
+  .status__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--glow);
+    animation: status-pulse 2.4s var(--ease) infinite;
+  }
+  .status__nominal {
+    font-size: var(--text-2xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-caps);
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  @keyframes status-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .status__group--end {
+      margin-left: 0;
+    }
+  }
+</style>
