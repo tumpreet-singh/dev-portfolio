@@ -1,0 +1,142 @@
+/* ===========================================================================
+   DESIGN TOKENS (§5.2–5.5)
+   "A brutalist systems console, adrift in deep space."
+   Type is the personality; structure is honest; motion is restrained.
+   =========================================================================== */
+
+:root {
+  /* ---- TYPE ------------------------------------------------------------ */
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-display: 'Archivo Expanded', 'Archivo', var(--font-mono);
+  --font-term: var(--font-mono);
+
+  /* modular scale ~1.25 (small end, discrete) */
+  --text-3xs: 0.64rem;
+  --text-2xs: 0.7rem;
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.9rem;
+  --text-3xl: 2.4rem;
+
+  /* fluid display — dramatic scale jump (brutalism likes it) */
+  --display-1: clamp(3rem, 1rem + 8.5vw, 8rem);
+  --display-2: clamp(2.25rem, 1rem + 5.5vw, 5rem);
+  --display-3: clamp(1.75rem, 1rem + 3vw, 3rem);
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-normal: 1.6;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-caps: 0.16em;
+
+  /* ---- SPACE (8px base) ------------------------------------------------ */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+
+  /* ---- STRUCTURE ------------------------------------------------------- */
+  --radius: 0px; /* hard corners — brutalist */
+  --border: 1px;
+  --grid-max: 1320px;
+  --grid-gutter: clamp(1rem, 4vw, 2.5rem);
+  --grid-cols: 12;
+  --focus-ring: 2px;
+  --header-h: 3.25rem;
+
+  /* ---- MOTION ---------------------------------------------------------- */
+  --dur-fast: 90ms;
+  --dur: 160ms;
+  --dur-slow: 320ms;
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+/* ===========================================================================
+   THEMES — all verified WCAG AA (fg/muted/faint/accent/warn ≥ 4.5:1 on bg+elev)
+   deep-space (default) · amber · mono   (OPEN ITEM #7)
+   =========================================================================== */
+
+:root,
+[data-theme='deep-space'] {
+  --bg: #06070a; /* blue-black "space" — not pure #000 */
+  --bg-elev: #0d0f14; /* panels / cards */
+  --bg-inset: #050507; /* terminal well (darker) */
+  --line: #1c1f26; /* hard borders */
+  --line-hi: #2a2e38; /* hover / active borders */
+
+  --fg: #e9eaec;
+  --fg-muted: #8b909b;
+  --fg-faint: #767d89; /* brightened from spec #565b66 → AA (was 2.96:1, now 4.86:1) */
+
+  --accent: #5ef6a8; /* phosphor green */
+  --accent-dim: #2fbf7e;
+  --accent-ink: #04140c; /* text on accent fills */
+  --warn: #ff5c3d; /* warm secondary — emphasis only, rarely */
+  --link: var(--accent);
+
+  --star: #c9d4ff; /* cool blue-white */
+  --star-warm: #ffe9c7; /* occasional warm star */
+  --selection: rgb(94 246 168 / 0.26);
+  --glow: rgb(94 246 168 / 0.35);
+}
+
+[data-theme='amber'] {
+  --bg: #0a0806;
+  --bg-elev: #14100b;
+  --bg-inset: #070503;
+  --line: #2a2114;
+  --line-hi: #3a2e1c;
+
+  --fg: #f3e9d8;
+  --fg-muted: #b4a079;
+  --fg-faint: #8e7c52;
+
+  --accent: #ffb454; /* amber phosphor */
+  --accent-dim: #c98a2e;
+  --accent-ink: #170e02;
+  --warn: #ff6a3d;
+  --link: var(--accent);
+
+  --star: #ffe9c7;
+  --star-warm: #ffd08a;
+  --selection: rgb(255 180 84 / 0.24);
+  --glow: rgb(255 180 84 / 0.35);
+}
+
+[data-theme='mono'] {
+  --bg: #08090b;
+  --bg-elev: #101216;
+  --bg-inset: #050607;
+  --line: #20242c;
+  --line-hi: #2e333d;
+
+  --fg: #edeef0;
+  --fg-muted: #9aa0ab;
+  --fg-faint: #767d89;
+
+  --accent: #edeef0; /* monochrome: near-white "phosphor" */
+  --accent-dim: #aab0bb;
+  --accent-ink: #08090b;
+  --warn: #c9ccd2; /* even the warn goes grayscale in mono */
+  --link: var(--accent);
+
+  --star: #dfe3ec;
+  --star-warm: #dfe3ec;
+  --selection: rgb(237 238 240 / 0.2);
+  --glow: rgb(237 238 240 / 0.28);
+}

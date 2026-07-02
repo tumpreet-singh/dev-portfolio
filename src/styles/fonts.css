@@ -1,0 +1,38 @@
+/* ===========================================================================
+   Self-hosted, latin-subset webfonts. See public/fonts/.
+   - Display: Archivo, instanced to Expanded (width axis pinned to 125),
+     variable weight 100–900, subset to a display charset (~26KB).
+   - Mono:    JetBrains Mono, latin subset, weights 400 / 500 / 700 (~21KB ea).
+   The terminal reuses the UI mono for cohesion (§5.3 allows this).
+   =========================================================================== */
+
+@font-face {
+  font-family: 'Archivo Expanded';
+  src: url('/fonts/archivo-expanded-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

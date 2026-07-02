@@ -1,0 +1,201 @@
+/* ===========================================================================
+   BASE — reset + globals + type. (§5.1 Honest structure, §5.3 Type is personality)
+   =========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: 100%;
+  -moz-tab-size: 2;
+  tab-size: 2;
+  background-color: var(--bg);
+}
+
+body {
+  min-height: 100svh;
+  background-color: transparent; /* the fixed <star-field> shows through; --bg lives on <html> */
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* base sits above the fixed starfield canvas (§4) */
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* ---- STARFIELD LAYER (§4) — fixed, behind content, faint nebula wash ------ */
+star-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  pointer-events: none;
+  contain: strict;
+  background:
+    radial-gradient(130% 90% at 50% -20%, color-mix(in oklab, var(--accent) 6%, transparent), transparent 55%),
+    radial-gradient(100% 100% at 82% 112%, color-mix(in oklab, var(--star) 5%, transparent), transparent 60%);
+}
+star-field canvas {
+  display: block;
+}
+
+img,
+picture,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+hr {
+  border: 0;
+  border-top: var(--border) solid var(--line);
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--fg);
+}
+
+/* ---- HEADINGS: display grotesk, big, honest ------------------------------ */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+h1,
+h2 {
+  text-transform: uppercase;
+}
+h1 {
+  font-size: var(--display-2);
+}
+h2 {
+  font-size: var(--text-3xl);
+}
+h3 {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+h4 {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+p {
+  max-width: 68ch;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+}
+kbd {
+  font-size: 0.85em;
+  padding: 0.1em 0.4em;
+  border: var(--border) solid var(--line-hi);
+  border-radius: var(--radius);
+  background: var(--bg-inset);
+  color: var(--fg-muted);
+}
+
+/* ---- FOCUS (§9 visible keyboard focus) ----------------------------------- */
+:focus-visible {
+  outline: var(--focus-ring) solid var(--accent);
+  outline-offset: 2px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---- REDUCED MOTION (§5.5 respected everywhere) -------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- SCROLLBAR (quiet, instrument-like) ---------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-hi) transparent;
+}
+
+/* ---- NATIVE CROSS-DOCUMENT VIEW TRANSITIONS (zero JS, §8 instant nav) ----- */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

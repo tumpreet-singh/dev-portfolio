@@ -1,0 +1,6 @@
+/* Single global stylesheet entry. Vite inlines these @imports at build time
+   (no runtime request waterfall). Imported once from Base.astro. */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './utilities.css';
