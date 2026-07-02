@@ -1,0 +1,4 @@
+# Cloudflare Pages (static). Enables: wrangler pages deploy
+name = "dev-portfolio"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
