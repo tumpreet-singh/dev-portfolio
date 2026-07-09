@@ -92,9 +92,9 @@ Vercel/Netlify also work — the build is pure static (`dist/`).
 All placeholders live in a few obvious spots:
 
 1. **Domain** — `dev.tumpreet.com` (set in `astro.config.mjs` + `src/config/site.ts`).
-2. **Socials** — real GitHub / LinkedIn / X in `src/config/site.ts` → `LINKS` (currently placeholders).
+2. **Socials** — real GitHub / LinkedIn / X in `src/config/site.ts` → `LINKS`. ✅ Done.
 3. **Repo / demo URLs** — per system in `src/data/systems.ts` (`repo`, `demo` are `undefined` → shown as "soon").
-4. **Headshot** — replace `public/headshot-placeholder.svg` with a real photo (`FEATURES.headshot` in config).
+4. **Headshot** — real photo at `public/media/tumpreet-singh.jpg` (`SITE.headshot` in config). ✅ Done.
 5. **Resume** — off (`FEATURES.resume = false`); flip on and add the PDF when ready.
 6. **Analytics** — none (per choice). Add a script tag in `Base.astro` if you want Plausible/Umami later.
 7. **Themes** — `deep-space` (default) + `amber` + `mono` (`THEMES` in config; `theme <name>` in the console).

@@ -29,33 +29,40 @@ const jsonld = {
   <JsonLd slot="head" schema={jsonld} />
   <!-- HERO: type-statement + live terminal (§4) -->
   <section class="hero container">
-    <div class="hero__head">
-      <span class="label">SYS.01 — CONSOLE</span>
-      <span class="coord">{SITE.coords.lat} · {SITE.coords.lon} · STATUS NOMINAL</span>
-    </div>
-    <div class="hero__top">
-      <h1 class="hero__stmt">
-        I build the real-time <span class="accent">backend</span> systems<br />
-        and the <span class="accent">ML</span> that make AI products actually work.
-      </h1>
-      <Panel label="OPERATOR" coord="ID.01" accent class="hero__id">
-        <img
-          class="hero__photo"
-          src={SITE.headshot}
-          width="400"
-          height="480"
-          alt={`Portrait of ${SITE.name}`}
-        />
-        <p class="hero__name">{SITE.name}</p>
-        <a class="hero__about" href="/about">→ read more / about</a>
-      </Panel>
+    <div class="hero__view">
+      <div class="hero__head">
+        <span class="label">SYS.01 — CONSOLE</span>
+        <span class="coord">{SITE.coords.lat} · {SITE.coords.lon} · STATUS NOMINAL</span>
+      </div>
+      <div class="hero__top">
+        <div class="hero__title">
+          <h1 class="hero__name">
+            TUMPREET<br />SINGH
+          </h1>
+          <p class="hero__role muted">{SITE.role}</p>
+          <p class="hero__stmt">
+            I build the real-time <span class="accent">backend</span> systems and
+            the <span class="accent">ML</span> that make AI products actually work.
+          </p>
+          <a class="hero__about" href="/about">→ read more / about</a>
+        </div>
+        <Panel label="OPERATOR" coord="ID.01" accent class="hero__id">
+          <img
+            class="hero__photo"
+            src={SITE.headshot}
+            width="900"
+            height="1200"
+            alt={`Portrait of ${SITE.name}`}
+          />
+        </Panel>
+      </div>
+      <p class="hero__sub muted">
+        ↓ scroll — the console is real. Type <kbd>help</kbd> and hit <kbd>↵</kbd>.
+      </p>
     </div>
     <div class="hero__term">
       <Terminal />
     </div>
-    <p class="hero__sub muted">
-      {SITE.role} — this console is real. Type <kbd>help</kbd> and hit <kbd>↵</kbd>.
-    </p>
   </section>
 
   <!-- FEATURED SYSTEMS (§6) -->
@@ -90,7 +97,14 @@ const jsonld = {
 
 <style>
   .hero {
-    padding-block: clamp(var(--sp-6), 7vw, var(--sp-8)) var(--sp-7);
+    padding-bottom: var(--sp-7);
+  }
+  /* first viewport = head + name/photo only; terminal sits below the fold */
+  .hero__view {
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    padding-top: clamp(var(--sp-5), 4vh, var(--sp-7));
   }
   .hero__head {
     display: flex;
@@ -104,31 +118,48 @@ const jsonld = {
   .hero__top {
     display: grid;
     gap: var(--grid-gutter);
-    align-items: start;
-    margin-top: var(--sp-6);
+    align-items: center;
+    flex: 1;
+    padding-block: var(--sp-6);
   }
-  @media (min-width: 900px) {
+  @media (min-width: 720px) {
     .hero__top {
-      grid-template-columns: 1fr clamp(15rem, 22vw, 18rem);
+      grid-template-columns: 1fr clamp(14rem, 24vw, 20rem);
     }
-  }
-  .hero__stmt {
-    font-size: var(--display-3);
-    max-width: 22ch;
+    .hero__id {
+      justify-self: end;
+    }
   }
   .hero__id {
     max-width: 22rem;
   }
   .hero__photo {
+    display: block;
     width: 100%;
-    max-width: 240px;
     height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
     border: var(--border) solid var(--line);
   }
   .hero__name {
+    font-family: var(--font-display);
+    font-size: var(--display-1);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .hero__role {
     margin-top: var(--sp-3);
-    font-weight: 700;
-    letter-spacing: var(--tracking-wide);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+  .hero__stmt {
+    margin-top: var(--sp-4);
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    max-width: 44ch;
   }
   .hero__about {
     display: inline-block;
@@ -146,7 +177,7 @@ const jsonld = {
     max-width: 60rem;
   }
   .hero__sub {
-    margin-top: var(--sp-4);
+    padding-bottom: var(--sp-4);
     font-size: var(--text-sm);
   }
   .hero__sub kbd {
