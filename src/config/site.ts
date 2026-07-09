@@ -11,8 +11,8 @@ export const SITE = {
   user: 'singh', // shell user shown in the terminal title bar
   host: 'console',
   role: 'Backend-focused full-stack engineer · AI/ML',
-  // Hero + /about portrait. Swap this file (or point at a new one) for the real photo.
-  headshot: '/headshot-placeholder.svg',
+  // Hero + /about portrait.
+  headshot: '/media/tumpreet-singh.jpg',
   thesis:
     'I build the real-time backend systems and the ML that make AI products actually work in production — plus the tooling around them.',
   // Instrument-panel flavor for the status bar (§5.4). Adjust to taste.
@@ -21,15 +21,14 @@ export const SITE = {
 } as const;
 
 /**
- * OPEN ITEM #2 — real socials/links. These are PLACEHOLDERS.
- * Fill in the real handles and everything (terminal `contact`, /contact,
- * footer, JSON-LD) updates from here.
+ * Real socials/links. Everything (terminal `contact`, /contact, footer,
+ * JSON-LD) updates from here.
  */
 export const LINKS = {
-  email: 'tumpreet@aitoflo.com',
-  github: 'https://github.com/tumpreet', // TODO: confirm handle
-  linkedin: 'https://www.linkedin.com/in/tumpreet', // TODO: confirm handle
-  x: 'https://x.com/tumpreet', // TODO: confirm handle
+  email: 'tumpreetsinghdev@gmail.com',
+  github: 'https://github.com/tumpreet-singh',
+  linkedin: 'https://www.linkedin.com/in/tumpreet-singh-40581624b/',
+  x: 'https://x.com/tumpreetdev',
 } as const;
 
 /** Available terminal/site themes (OPEN ITEM #7 — deep-space default + amber + mono). */
